@@ -1,0 +1,8 @@
+.DS_Store
+build/
+DerivedData/
+*.xcuserdata
+xcuserdata/
+.revyl/.dev-*
+.revyl/dev-sessions/
+.revyl/device-sessions.json

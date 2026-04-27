@@ -1,0 +1,9 @@
+project:
+  name: revyl-remote-devloop
+
+build:
+  system: Xcode
+  platforms:
+    ios:
+      command: xcodebuild -project SwiftMinimal.xcodeproj -scheme SwiftMinimal -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build
+      output: build/Build/Products/Debug-iphonesimulator/SwiftMinimal.app
