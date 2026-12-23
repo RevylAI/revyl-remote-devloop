@@ -13,6 +13,7 @@ struct ContentView: View {
 
     @AppStorage("swift_minimal_note") private var note = "Remote rebuilds keep this simulator session alive."
     @AppStorage("swift_minimal_keep_loop_visible") private var keepLoopVisible = true
+    @AppStorage("swift_minimal_build_validated") private var buildValidated = false
     @State private var screen: Screen = .home
 
     var body: some View {
@@ -39,6 +40,9 @@ struct ContentView: View {
             HStack(spacing: 8) {
                 statusPill("Revyl remote dev")
                 statusPill("iOS simulator")
+                if buildValidated {
+                    statusPill("Build validated")
+                }
             }
 
             Text(screen == .home ? "Remote iOS Dev Loop" : "Validation Details")
@@ -84,6 +88,11 @@ struct ContentView: View {
                 .lineLimit(4, reservesSpace: true)
 
             Toggle("Keep rebuild loop visible", isOn: $keepLoopVisible)
+
+            Button(buildValidated ? "Clear validation" : "Mark build validated") {
+                buildValidated.toggle()
+            }
+            .buttonStyle(.bordered)
 
             Button("Open details") {
                 screen = .details

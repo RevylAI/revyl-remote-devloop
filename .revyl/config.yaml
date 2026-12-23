@@ -1,9 +1,30 @@
 project:
-  name: revyl-remote-devloop
-
+    id: 4f27ea89-3b8e-5771-8b68-4aeb388ad725
+session:
+    idle_timeout_seconds: 1800
 build:
-  system: Xcode
-  platforms:
-    ios:
-      command: xcodebuild -project SwiftMinimal.xcodeproj -scheme SwiftMinimal -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build
-      output: build/Build/Products/Debug-iphonesimulator/SwiftMinimal.app
+    framework: ios
+    profiles:
+        development:
+            ios:
+                app_id: 452a4cc2-91b7-42b9-996b-447f49a63ebb
+                build_commands:
+                    - xcodebuild -project SwiftMinimal.xcodeproj -scheme SwiftMinimal -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build
+                output_path: build/Build/Products/Debug-iphonesimulator/SwiftMinimal.app
+        pr-review:
+            ios:
+                app_id: 452a4cc2-91b7-42b9-996b-447f49a63ebb
+                build_commands:
+                    - xcodebuild -project SwiftMinimal.xcodeproj -scheme SwiftMinimal -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build
+                output_path: build/Build/Products/Debug-iphonesimulator/SwiftMinimal.app
+pr_review:
+    enabled: true
+    review_triggers:
+        drafts: false
+    build:
+        kind: revyl
+        profile: pr-review
+    proof_of_changes:
+        enabled: true
+    strict_ci_check:
+        build: true
